@@ -27,4 +27,3 @@ Never run `sd-readme --include-private` and push the result; the profile page is
 
 ## Routing
 - Tier: none, a single public README. The spine is stack-data, Tier 1, the operational source of truth, a sibling clone (`../stack-data`).
-- No phase-zero kit is deployed here, on purpose; the six trigger phrases and "log learnings" do not run in this repo.
