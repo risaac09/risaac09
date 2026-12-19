@@ -37,7 +37,7 @@ This repo is a marketing surface, the top of the GitHub funnel. The positioning 
 Two constraints govern every word that surfaces here:
 
 - The estate voice rules in `../stack-data/CLAUDE.md` (no em-dashes, no rule-of-three, no jargon). They apply to `header.md` and to every registry description; the generator already converts em-dashes in descriptions.
-- The rp-intranet boundary. The page is public, so registry descriptions of public repos carry no client names, no pricing, nothing from rp-intranet, and no `--include-private` build ever lands here.
+- The private-material boundary. The page is public, so registry descriptions of public repos carry no client names, no pricing, nothing from a private repo, and no `--include-private` build ever lands here.
 
 ## Where it goes (strategic)
 
@@ -76,7 +76,5 @@ The registry and profile were refreshed from live GitHub state on 2026-07-28.
 `isaacrubinstein.com` is active again, `third-information-lab` is archived,
 and `alchemy-diagnostic` remains archived.
 
-Open release question: `three-type-evaluation` is still private, so the
-public-only generator excludes it. Its own roadmap frames it as a future
-public methodology paper. Publish it here only after the repository's release
-decision changes its GitHub visibility.
+A private repository joins this page only after its own release decision changes its
+GitHub visibility; the public-only generator excludes it until then.
