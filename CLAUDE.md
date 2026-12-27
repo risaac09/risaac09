@@ -9,7 +9,7 @@ The full map is `docs/PRODUCT.md`.
 Never hand-edit README.md here: it is generated output, and the next regeneration overwrites any edit silently. Fix facts in the registry first, then rebuild the README from it. Intro copy changes belong in `../stack-data/profile/header.md`.
 
 ## Rebuild recipe
-The exact sequence, for a successor or a fresh machine (the retiring-engineer audit asked for this in writing):
+The exact sequence, for a successor or a fresh machine:
 
 ```bash
 cd ../stack-data
