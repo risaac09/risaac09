@@ -6,7 +6,8 @@ The GitHub profile repo (risaac09/risaac09). Its single `README.md` renders as I
 
 The public runtime is one file, `README.md`. The repo also carries `CLAUDE.md`
 and this product map so a working session knows that the README is generated.
-There is no code, no `.github/workflows/`, and no tracked `.claude/` kit.
+There is no code and no `.github/workflows/`. `.claude/public-kit/` is a deployed
+reference copy of the public-repo kit.
 
 The source of truth lives upstream in `../stack-data`:
 
@@ -18,7 +19,7 @@ The generator's header comment and `../stack-data/docs/SCRIPTS.md` (the sd-readm
 
 ## How it runs (operational)
 
-Nothing runs automatically. No Action in this repo or in stack-data regenerates or pushes the README; the single commit here was a manual push. The full loop is the runbook in Workflows below: refresh the registry with `sd-repos`, regenerate with `sd-readme`, copy `dist/profile-README.md` here as `README.md`, commit, push to main. The footer's "Last built" date is the freshness marker; when it lags the latest `repos.json` change, rerun the loop.
+Nothing runs automatically. No Action in this repo or in stack-data regenerates or pushes the README; every update here is a manual push. The full loop is the runbook in Workflows below: refresh the registry with `sd-repos`, regenerate with `sd-readme`, copy `dist/profile-README.md` here as `README.md`, commit, push to main. The footer's "Last built" date is the freshness marker; when it lags the latest `repos.json` change, rerun the loop.
 
 The one hard rule: never hand-edit `README.md` here. The next regeneration-and-push overwrites the edit silently. Intro copy changes go to `../stack-data/profile/header.md`; repo blurbs and status flags go to the matching row in `../stack-data/data/repos.json`.
 
@@ -36,17 +37,13 @@ This repo is a marketing surface, the top of the GitHub funnel. The positioning 
 
 Two constraints govern every word that surfaces here:
 
-- The estate voice rules in `../stack-data/CLAUDE.md` (no em-dashes, no rule-of-three, no jargon). They apply to `header.md` and to every registry description; the generator already converts em-dashes in descriptions.
+- The public voice rules in `.claude/public-kit/VOICE-RULES.md` (no em-dashes, no rule-of-three, no jargon). They apply to `header.md` and to every registry description; the generator already converts em-dashes in descriptions.
 - The private-material boundary. The page is public, so registry descriptions of public repos carry no client names, no pricing, nothing from a private repo, and no `--include-private` build ever lands here.
 
 ## Where it goes (strategic)
 
 Untiered public infra, status active per its registry row (`r-risaac09` in
-`../stack-data/data/repos.json`, the only place its role is recorded). It is
-deliberately absent from the phase-zero kit's consumer list in
-`../rubinstein-productions-toolkit/CLAUDE.md`; do not deploy `.claude/` here
-or remove it from the installer's `NON_CONSUMERS` list without a decision
-upstream.
+`../stack-data/data/repos.json`, the only place its role is recorded).
 
 Gap: whether the regenerate-and-push loop should ever be automated (for example inside stack-data's weekly-sync) is an open decision recorded nowhere; the answer would come from Isaac, weighed against the behavior-before-apparatus corrective in stack-data's CLAUDE.md.
 
@@ -67,14 +64,9 @@ Manual, the publish loop, run whenever the registry or intro changes:
 
 Good looks like: `dist/profile-README.md` and this repo's `README.md`
 byte-identical, the footer's "Last built" date current, and every listed repo
-public with a clean description. As of 2026-07-28 the two files match after a
-live GitHub registry refresh.
+public with a clean description.
 
-## Known drift
-
-The registry and profile were refreshed from live GitHub state on 2026-07-28.
-`isaacrubinstein.com` is active again, `third-information-lab` is archived,
-and `alchemy-diagnostic` remains archived.
+## What joins the page
 
 A private repository joins this page only after its own release decision changes its
 GitHub visibility; the public-only generator excludes it until then.
